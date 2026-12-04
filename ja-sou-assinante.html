@@ -208,6 +208,30 @@
   .app-btn:hover { background: #333; transform: translateY(-1px); }
   .app-btn span { font-size: 1.4rem; }
 
+  /* CERTIFICADO (destaque) */
+  .cert-card {
+    background: #fff;
+    border: 2px solid var(--red);
+    border-top-width: 6px;
+    padding: 48px;
+    margin-bottom: 48px;
+    box-shadow: 0 8px 32px rgba(232,25,44,0.14);
+  }
+  .cert-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.06em;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .cert-card h2 span { color: var(--red); }
+  .cert-card > p { font-size: 0.95rem; color: var(--text-mid); font-weight: 300; margin-bottom: 16px; }
+  .cert-regras { list-style: none; margin: 0 0 28px; padding: 18px 22px; background: var(--light-bg2, #f4f3f0); border-left: 3px solid var(--red); }
+  .cert-regras li { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 6px; }
+  .cert-regras li:last-child { margin-bottom: 0; }
+  .cert-regras strong { color: var(--text-dark); }
+  @media (max-width: 720px) { .cert-card { padding: 32px 24px; } .cert-card h2 { font-size: 2rem; } }
+
   /* CONTACT FORM */
   .form-section {
     background: #fff;
@@ -486,6 +510,35 @@
     </div>
   </div>
 
+  <!-- SOLICITAR CERTIFICADO -->
+  <div class="cert-card" id="certificado">
+    <div class="section-label">Certificado</div>
+    <h2>Solicite aqui o <span>seu certificado</span></h2>
+    <p>Informe só o seu nome e o e-mail de cadastro na OrtoFlix. Respondemos por e-mail.</p>
+    <ul class="cert-regras">
+      <li><strong>Plano mensal:</strong> certificado de 60 horas, após 6 meses de assinatura.</li>
+      <li><strong>Plano semestral:</strong> certificado de 60 horas, após 10 dias de assinatura.</li>
+      <li><strong>Plano anual:</strong> certificado de 120 horas, após 10 dias de assinatura.</li>
+      <li><strong>Prova online:</strong> você recebe o link da prova e precisa de 70% de aproveitamento.</li>
+      <li><strong>Novo certificado:</strong> a cada novo período de 6 meses de assinatura.</li>
+    </ul>
+    <form onsubmit="handleCert(event)">
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" name="nome" placeholder="Como deve aparecer no certificado" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail de cadastro</label>
+          <input type="email" name="email" placeholder="email@exemplo.com" required>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit">Solicitar certificado</button>
+      <div class="form-status" id="certStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
   <!-- FORMULÁRIO -->
   <div class="form-section">
     <div class="section-label">Suporte</div>
@@ -620,10 +673,10 @@
       <div class="faq-a">
         <p>Como assinante OrtoFlix você pode solicitar dois certificados:</p>
         <ul style="margin: 12px 0">
-          <li><strong>Aperfeiçoamento em Fisioterapia Ortopédica — 60 horas:</strong> disponível após 6 meses de assinatura mensal ou 10 dias de assinatura semestral/anual. Você receberá uma prova online e precisa de 70% de aproveitamento.</li>
+          <li><strong>Aperfeiçoamento em Fisioterapia Ortopédica:</strong> 60 horas no plano mensal (após 6 meses de assinatura) e no semestral (após 10 dias); 120 horas no plano anual (após 10 dias). Você receberá uma prova online e precisa de 70% de aproveitamento.</li>
           <li style="margin-top:8px"><strong>Testes Funcionais em Fisioterapia Ortopédica e Esportiva — 4 horas:</strong> disponível ao finalizar a série de Testes Funcionais na plataforma. O certificado é emitido automaticamente.</li>
         </ul>
-        <p>Para solicitar, preencha o formulário acima informando seu nome completo e e-mail de cadastro.</p>
+        <p>Para solicitar, use o quadro <strong>Solicite aqui o seu certificado</strong>, no alto desta página, informando seu nome completo e e-mail de cadastro.</p>
       </div>
     </div>
 
@@ -706,6 +759,44 @@
       btn.textContent = 'Mensagem enviada ✓';
       btn.style.background = '#2a9d5c';
       if (typeof gtag === 'function') gtag('event', 'submit_form_assinante', {event_category: 'Assinante', event_label: assunto});
+      setTimeout(() => { btn.textContent = textoOriginal; btn.style.background = ''; btn.disabled = false; }, 4000);
+    } catch (err) {
+      status.className = 'form-status err';
+      status.innerHTML = ERRO_ENVIO + detalheTecnico(err);
+      btn.textContent = textoOriginal;
+      btn.disabled = false;
+    }
+  }
+
+  async function handleCert(e) {
+    e.preventDefault();
+    const form = e.target;
+    if (form.elements['_honey'].value) return;   // robô: ignora
+    const btn = form.querySelector('.btn-submit');
+    const status = document.getElementById('certStatus');
+    const textoOriginal = 'Solicitar certificado';
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    status.className = 'form-status';
+    status.textContent = '';
+
+    try {
+      await sendForm({
+        _subject: 'Central do Assinante — Solicitar certificado',
+        _template: 'table',
+        _captcha: 'false',
+        'Nome': form.elements['nome'].value,
+        'email': form.elements['email'].value,
+        'Assunto': 'Solicitar certificado',
+        'Mensagem': 'Solicitação pelo quadro de certificado da página.'
+      });
+      status.className = 'form-status ok';
+      status.textContent = '✓ Pedido enviado! Responderemos no e-mail informado.';
+      form.reset();
+      btn.textContent = 'Pedido enviado ✓';
+      btn.style.background = '#2a9d5c';
+      if (typeof gtag === 'function') gtag('event', 'solicitar_certificado', {event_category: 'Assinante', event_label: 'quadro_certificado'});
       setTimeout(() => { btn.textContent = textoOriginal; btn.style.background = ''; btn.disabled = false; }, 4000);
     } catch (err) {
       status.className = 'form-status err';
