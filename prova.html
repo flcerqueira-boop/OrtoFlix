@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Avaliação de Certificação | OrtoFlix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#E8192C; --red-dark:#b01020; --black:#0a0a0a; --light:#fafaf8; --mid:#444440; --soft:#888880; --border:rgba(0,0,0,.09); }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--light);color:#1a1a1a;font-family:'Outfit',sans-serif;line-height:1.55;min-height:100vh}
+  nav{background:var(--black);padding:16px 24px;display:flex;align-items:center;justify-content:center}
+  nav img{height:32px}
+  .hero{background:var(--black);color:#fff;text-align:center;padding:28px 24px 40px}
+  .hero h1{font-family:'Bebas Neue';font-size:2.6rem;letter-spacing:.03em;font-weight:400}
+  .hero p{color:rgba(255,255,255,.65);font-size:.95rem}
+  main{max-width:720px;margin:-20px auto 60px;padding:0 16px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:0 6px 24px rgba(0,0,0,.05);margin-bottom:16px}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  input[type=email]{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:10px;font:inherit;font-size:1rem}
+  input[type=email]:focus{outline:none;border-color:var(--red)}
+  .btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:10px;padding:14px 22px;font:inherit;font-weight:600;font-size:1rem;cursor:pointer;width:100%;margin-top:14px;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--red-dark)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.sec{background:#fff;color:var(--black);border:1.5px solid #ddd}
+  .msg{padding:12px 14px;border-radius:10px;font-size:.93rem;margin-top:12px;display:none}
+  .msg.erro{background:#fdecee;color:#a1101e;display:block}
+  .hint{color:var(--soft);font-size:.88rem;margin-top:8px}
+  .topo{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;color:var(--mid);margin-bottom:10px}
+  .barra{height:6px;background:#eee;border-radius:6px;overflow:hidden;margin-bottom:18px}
+  .barra div{height:100%;background:var(--red);width:0;transition:width .3s}
+  .num{font-family:'Bebas Neue';font-size:1.3rem;color:var(--red);letter-spacing:.04em}
+  .perg{font-size:1.12rem;font-weight:600;margin:4px 0 18px}
+  .alt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid #e3e3e0;border-radius:12px;padding:14px;margin-bottom:10px;font:inherit;font-size:.98rem;cursor:pointer;color:inherit}
+  .alt:hover{border-color:#bbb}
+  .alt .l{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+  .alt.sel{border-color:var(--red);background:#fff6f7}
+  .alt.sel .l{background:var(--red);border-color:var(--red);color:#fff}
+  .nav-q{display:flex;gap:10px;margin-top:8px}
+  .nav-q .btn{margin-top:0}
+  .mapa{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;justify-content:center}
+  .mapa button{width:34px;height:34px;border-radius:8px;border:1.5px solid #ddd;background:#fff;font:inherit;font-size:.85rem;cursor:pointer}
+  .mapa button.ok{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+  .mapa button.atual{border-color:var(--red);border-width:2px}
+  .salvo{font-size:.8rem;color:var(--soft)}
+  .res{text-align:center}
+  .res .icone{font-size:3rem}
+  .res h2{font-family:'Bebas Neue';font-size:2.2rem;font-weight:400;letter-spacing:.03em;margin:6px 0}
+  .res .nota{font-size:1.1rem;color:var(--mid);margin-bottom:10px}
+  .hidden{display:none!important}
+  .spinner{width:28px;height:28px;border:3px solid #eee;border-top-color:var(--red);border-radius:50%;animation:g 1s linear infinite;margin:20px auto}
+  @keyframes g{to{transform:rotate(360deg)}}
+  .regras{margin:12px 0 0 18px;color:var(--mid);font-size:.93rem}
+  .regras li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<nav><a href="https://ortoflix.com"><img src="logo-ortoflix.png" alt="OrtoFlix"></a></nav>
+<div class="hero">
+  <h1>Avaliação de Certificação</h1>
+  <p>Aperfeiçoamento em Fisioterapia Ortopédica</p>
+</div>
+
+<main>
+  <!-- 1. Entrada -->
+  <section id="tela-entrada" class="card">
+    <label for="email">Confirme seu e-mail</label>
+    <input type="email" id="email" placeholder="o mesmo do seu cadastro na Hotmart" autocomplete="email">
+    <ul class="regras">
+      <li>10 questões, sem limite de tempo.</li>
+      <li>Nota mínima para aprovação: 70%.</li>
+      <li>Suas respostas ficam salvas: você pode sair e voltar pelo mesmo link.</li>
+      <li>Você tem <strong>uma tentativa</strong>: ela só conta quando você clicar em "Enviar prova".</li>
+    </ul>
+    <button class="btn" id="btn-entrar">Acessar a prova</button>
+    <div class="msg" id="erro-entrada"></div>
+  </section>
+
+  <div id="carregando" class="hidden"><div class="spinner"></div></div>
+
+  <!-- 2. Prova -->
+  <section id="tela-prova" class="card hidden">
+    <div class="topo"><span id="contador"></span><span class="salvo" id="salvo"></span></div>
+    <div class="barra"><div id="progresso"></div></div>
+    <div class="num" id="q-num"></div>
+    <div class="perg" id="q-perg"></div>
+    <div id="q-alts"></div>
+    <div class="nav-q">
+      <button class="btn sec" id="btn-ant">Anterior</button>
+      <button class="btn" id="btn-prox">Próxima</button>
+    </div>
+    <div class="mapa" id="mapa"></div>
+    <button class="btn hidden" id="btn-enviar">Enviar prova</button>
+    <div class="msg" id="erro-prova"></div>
+  </section>
+
+  <!-- 3. Resultado / situação -->
+  <section id="tela-resultado" class="card res hidden"></section>
+</main>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getFunctions, httpsCallable, connectFunctionsEmulator } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
+import { FIREBASE_CONFIG, REGIAO_FUNCTIONS, USAR_EMULADOR } from './cert-config.js';
+
+const app = initializeApp(FIREBASE_CONFIG);
+const fns = getFunctions(app, REGIAO_FUNCTIONS);
+if (USAR_EMULADOR) connectFunctionsEmulator(fns, location.hostname, 5001);
+const iniciarProva = httpsCallable(fns, 'iniciarProva');
+const salvarResposta = httpsCallable(fns, 'salvarResposta');
+const enviarProva = httpsCallable(fns, 'enviarProva');
+
+const $ = (id) => document.getElementById(id);
+const codigo = new URLSearchParams(location.search).get('c') || '';
+let email = '';
+let questoes = [];
+let respostas = {};
+let atual = 0;
+
+const fmt = (ms) => new Date(ms).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+function mostrar(id) {
+  ['tela-entrada', 'carregando', 'tela-prova', 'tela-resultado'].forEach((t) => $(t).classList.toggle('hidden', t !== id));
+}
+function erroDe(e) { return e?.message?.replace(/^.*?: /, '') || 'Não foi possível conectar. Tente de novo.'; }
+
+if (!codigo) {
+  $('btn-entrar').disabled = true;
+  $('erro-entrada').className = 'msg erro';
+  $('erro-entrada').textContent = 'Link incompleto. Abra a prova pelo link que você recebeu por e-mail.';
+}
+try { $('email').value = localStorage.getItem('ofx-prova-email') || ''; } catch (_) {}
+
+$('btn-entrar').onclick = async () => {
+  email = $('email').value.trim().toLowerCase();
+  $('erro-entrada').className = 'msg';
+  if (!email.includes('@')) { $('erro-entrada').className = 'msg erro'; $('erro-entrada').textContent = 'Digite um e-mail válido.'; return; }
+  mostrar('carregando');
+  try {
+    const { data } = await iniciarProva({ codigo, email });
+    try { localStorage.setItem('ofx-prova-email', email); } catch (_) {}
+    if (data.resumo.status !== 'em_andamento') return mostrarResultado(data.resumo);
+    questoes = data.questoes;
+    respostas = data.respostas || {};
+    atual = Math.max(0, questoes.findIndex((q) => respostas[q.id] === undefined));
+    renderQuestao();
+    mostrar('tela-prova');
+  } catch (e) {
+    mostrar('tela-entrada');
+    $('erro-entrada').className = 'msg erro';
+    $('erro-entrada').textContent = erroDe(e);
+  }
+};
+
+function renderQuestao() {
+  const q = questoes[atual];
+  const feitas = questoes.filter((x) => respostas[x.id] !== undefined).length;
+  $('contador').textContent = `${feitas} de ${questoes.length} respondidas`;
+  $('progresso').style.width = `${(feitas / questoes.length) * 100}%`;
+  $('q-num').textContent = `Questão ${atual + 1}`;
+  $('q-perg').textContent = q.pergunta;
+  $('q-alts').innerHTML = '';
+  q.alternativas.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'alt' + (respostas[q.id] === i ? ' sel' : '');
+    b.innerHTML = `<span class="l">${'ABCD'[i]}</span><span></span>`;
+    b.lastChild.textContent = txt;
+    b.onclick = () => marcar(q.id, i);
+    $('q-alts').appendChild(b);
+  });
+  $('btn-ant').disabled = atual === 0;
+  $('btn-prox').classList.toggle('hidden', atual === questoes.length - 1);
+  $('btn-enviar').classList.toggle('hidden', feitas < questoes.length);
+  $('mapa').innerHTML = '';
+  questoes.forEach((x, i) => {
+    const m = document.createElement('button');
+    m.textContent = i + 1;
+    m.className = (respostas[x.id] !== undefined ? 'ok ' : '') + (i === atual ? 'atual' : '');
+    m.onclick = () => { atual = i; renderQuestao(); };
+    $('mapa').appendChild(m);
+  });
+}
+
+async function marcar(id, i) {
+  const anterior = respostas[id];
+  respostas[id] = i;
+  renderQuestao();
+  $('salvo').textContent = 'Salvando…';
+  try {
+    await salvarResposta({ codigo, email, questaoId: id, alternativa: i });
+    $('salvo').textContent = '✓ Resposta salva';
+  } catch (e) {
+    if (anterior === undefined) delete respostas[id]; else respostas[id] = anterior;
+    renderQuestao();
+    $('salvo').textContent = '';
+    $('erro-prova').className = 'msg erro';
+    $('erro-prova').textContent = erroDe(e);
+  }
+}
+
+$('btn-ant').onclick = () => { if (atual > 0) { atual--; renderQuestao(); } };
+$('btn-prox').onclick = () => { if (atual < questoes.length - 1) { atual++; renderQuestao(); } };
+
+$('btn-enviar').onclick = async () => {
+  if (!confirm('Enviar a prova agora? Depois do envio não é possível alterar as respostas.')) return;
+  mostrar('carregando');
+  try {
+    const { data } = await enviarProva({ codigo, email });
+    mostrarResultado(data.resumo);
+  } catch (e) {
+    mostrar('tela-prova');
+    $('erro-prova').className = 'msg erro';
+    $('erro-prova').textContent = erroDe(e);
+  }
+};
+
+function mostrarResultado(r) {
+  const el = $('tela-resultado');
+  const pct = r.nota != null ? Math.round(r.nota * 100) : null;
+  if (r.status === 'aprovado') {
+    el.innerHTML = `<div class="icone">🎉</div><h2>Parabéns, você foi aprovado!</h2>
+      <p class="nota">Você acertou ${r.acertos} de ${r.total} questões (${pct}%).</p>` +
+      (r.certificadoLiberado
+        ? `<p>Seu certificado já está disponível.</p><a class="btn" href="validar.html?c=${encodeURIComponent(r.codigoValidacao)}">Ver e baixar certificado</a>`
+        : `<p>Seu certificado está em fase de emissão e chegará no seu e-mail. Você também pode voltar a este link para baixá-lo quando estiver liberado.</p>`);
+  } else if (r.status === 'reprovado') {
+    el.innerHTML = `<div class="icone">📚</div><h2>Ainda não foi desta vez</h2>
+      <p class="nota">Você acertou ${r.acertos} de ${r.total} questões (${pct}%). A nota mínima é 70%.</p>
+      <p>Revise os conteúdos da OrtoFlix e solicite uma nova prova a partir de <strong>${fmt(r.novaProvaApartirDe)}</strong>.</p>`;
+  } else if (r.status === 'expirado') {
+    el.innerHTML = `<div class="icone">⏳</div><h2>Prazo encerrado</h2>
+      <p>O prazo de 30 dias para esta prova terminou em ${fmt(r.expiraEm)}. Para fazer a avaliação, envie uma nova solicitação pelo site.</p>
+      <a class="btn sec" href="ja-sou-assinante.html">Nova solicitação</a>`;
+  }
+  mostrar('tela-resultado');
+}
+</script>
+</body>
+</html>
