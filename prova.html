@@ -52,6 +52,11 @@
   .hidden{display:none!important}
   .spinner{width:28px;height:28px;border:3px solid #eee;border-top-color:var(--red);border-radius:50%;animation:g 1s linear infinite;margin:20px auto}
   @keyframes g{to{transform:rotate(360deg)}}
+  .rev{text-align:left;margin-top:22px;border-top:1px solid #eee;padding-top:16px}
+  .rev h3{font-size:1rem;margin-bottom:10px}
+  .rev .it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:.92rem}
+  .rev .it .ic{flex:0 0 22px;font-size:1rem}
+  .rev .it .mk{color:var(--soft);font-size:.86rem;margin-top:3px}
   .regras{margin:12px 0 0 18px;color:var(--mid);font-size:.93rem}
   .regras li{margin-bottom:4px}
 </style>
@@ -140,7 +145,7 @@ $('btn-entrar').onclick = async () => {
   try {
     const { data } = await iniciarProva({ codigo, email });
     try { localStorage.setItem('ofx-prova-email', email); } catch (_) {}
-    if (data.resumo.status !== 'em_andamento') return mostrarResultado(data.resumo);
+    if (data.resumo.status !== 'em_andamento') return mostrarResultado(data.resumo, data.revisao);
     questoes = data.questoes;
     respostas = data.respostas || {};
     atual = Math.max(0, questoes.findIndex((q) => respostas[q.id] === undefined));
@@ -207,7 +212,7 @@ $('btn-enviar').onclick = async () => {
   mostrar('carregando');
   try {
     const { data } = await enviarProva({ codigo, email });
-    mostrarResultado(data.resumo);
+    mostrarResultado(data.resumo, data.revisao);
   } catch (e) {
     mostrar('tela-prova');
     $('erro-prova').className = 'msg erro';
@@ -215,7 +220,7 @@ $('btn-enviar').onclick = async () => {
   }
 };
 
-function mostrarResultado(r) {
+function mostrarResultado(r, revisao) {
   const el = $('tela-resultado');
   const pct = r.nota != null ? Math.round(r.nota * 100) : null;
   if (r.status === 'aprovado') {
@@ -232,6 +237,24 @@ function mostrarResultado(r) {
     el.innerHTML = `<div class="icone">⏳</div><h2>Prazo encerrado</h2>
       <p>O prazo de 30 dias para esta prova terminou em ${fmt(r.expiraEm)}. Para fazer a avaliação, envie uma nova solicitação pelo site.</p>
       <a class="btn sec" href="ja-sou-assinante.html">Nova solicitação</a>`;
+  }
+  if (revisao && revisao.length) {
+    const box = document.createElement('div');
+    box.className = 'rev';
+    box.innerHTML = '<h3>Revisão das suas respostas</h3>';
+    revisao.forEach((q, i) => {
+      const it = document.createElement('div');
+      it.className = 'it';
+      it.innerHTML = `<div class="ic">${q.certo ? '✅' : '❌'}</div><div><div class="pq"></div><div class="mk"></div></div>`;
+      it.querySelector('.pq').textContent = `${i + 1}. ${q.pergunta}`;
+      it.querySelector('.mk').textContent = `Sua resposta: ${q.marcada}`;
+      box.appendChild(it);
+    });
+    const nota = document.createElement('p');
+    nota.className = 'hint';
+    nota.textContent = 'Para revisar, volte aos conteúdos da OrtoFlix relacionados às questões marcadas com ❌.';
+    box.appendChild(nota);
+    el.appendChild(box);
   }
   mostrar('tela-resultado');
 }
