@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Já sou assinante | OrtoFlix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8192C;
+    --red-dark: #b01020;
+    --black: #0a0a0a;
+    --black2: #111111;
+    --light-bg: #fafaf8;
+    --light-bg2: #f4f3f0;
+    --text-dark: #1a1a1a;
+    --text-mid: #444440;
+    --text-light: #888880;
+    --border: rgba(0,0,0,0.08);
+    --white: #f7f7f5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--light-bg);
+    color: var(--text-dark);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-logo img {
+    height: 36px;
+    width: auto;
+  }
+
+  .nav-back {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-back:hover { color: #fff; }
+
+  /* HERO */
+  .page-hero {
+    background: var(--black);
+    padding: 140px 48px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(232,25,44,0.08) 0%, transparent 70%);
+  }
+
+  .page-hero-content { position: relative; z-index: 2; }
+
+  .page-hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    letter-spacing: 0.06em;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .page-hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 72px 24px 100px;
+  }
+
+  /* ACCESS CARD */
+  .access-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--red);
+    padding: 48px;
+    text-align: center;
+    margin-bottom: 48px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .access-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .access-card p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .btn-access {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 48px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    box-shadow: 0 6px 24px rgba(232,25,44,0.35);
+  }
+  .btn-access:hover {
+    background: #ff2d42;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(232,25,44,0.5);
+  }
+
+  /* APP DOWNLOAD */
+  .app-section {
+    background: var(--light-bg2);
+    border: 1px solid var(--border);
+    padding: 40px 48px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .app-section-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .app-section-text p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    max-width: 340px;
+  }
+
+  .app-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .app-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--text-dark);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+    border-radius: 8px;
+  }
+  .app-btn:hover { background: #333; transform: translateY(-1px); }
+  .app-btn span { font-size: 1.4rem; }
+
+  /* CERTIFICADO (destaque) */
+  .cert-card {
+    background: #fff;
+    border: 2px solid var(--red);
+    border-top-width: 6px;
+    padding: 48px;
+    margin-bottom: 48px;
+    box-shadow: 0 8px 32px rgba(232,25,44,0.14);
+  }
+  .cert-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.06em;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .cert-card h2 span { color: var(--red); }
+  .cert-card > p { font-size: 0.95rem; color: var(--text-mid); font-weight: 300; margin-bottom: 16px; }
+  .cert-regras { list-style: none; margin: 0 0 28px; padding: 18px 22px; background: var(--light-bg2, #f4f3f0); border-left: 3px solid var(--red); }
+  .cert-regras li { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 6px; }
+  .cert-regras li:last-child { margin-bottom: 0; }
+  .cert-regras strong { color: var(--text-dark); }
+  @media (max-width: 720px) { .cert-card { padding: 32px 24px; } .cert-card h2 { font-size: 2rem; } }
+
+  /* CONTACT FORM */
+  .form-section {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 48px;
+    margin-bottom: 48px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--red);
+  }
+
+  .form-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .form-section > p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  input, select, textarea {
+    border: 1.5px solid rgba(0,0,0,0.12);
+    padding: 12px 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--light-bg);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--red);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .btn-submit {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 14px 48px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    margin-top: 8px;
+    box-shadow: 0 4px 16px rgba(232,25,44,0.3);
+  }
+  .btn-submit:hover {
+    background: #ff2d42;
+    transform: translateY(-2px);
+  }
+
+  /* FAQ */
+  .faq-section {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 48px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .faq-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+    color: var(--text-dark);
+    margin-bottom: 32px;
+  }
+
+  .faq-item { border-bottom: 1px solid var(--border); }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-dark);
+    text-align: left;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 600;
+    padding: 20px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--red); }
+
+  .faq-ico {
+    width: 22px; height: 22px;
+    border: 1.5px solid rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--red);
+    font-size: 1rem;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-ico { transform: rotate(45deg); }
+
+  .faq-a {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-weight: 300;
+  }
+  .faq-item.open .faq-a {
+    max-height: 600px;
+    padding-bottom: 20px;
+  }
+
+  .faq-a ol, .faq-a ul {
+    padding-left: 20px;
+    margin: 8px 0;
+  }
+  .faq-a li { margin-bottom: 6px; }
+  .faq-a strong { color: var(--text-dark); font-weight: 600; }
+  .faq-a em { color: var(--red); font-style: normal; font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 36px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-logo img {
+    height: 28px;
+    width: auto;
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    nav { padding: 14px 20px; }
+    .page-hero { padding: 110px 24px 60px; }
+    main { padding: 48px 20px 80px; }
+    .access-card { padding: 32px 24px; }
+    .app-section { padding: 28px 24px; flex-direction: column; align-items: flex-start; }
+    .form-section { padding: 32px 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .faq-section { padding: 32px 24px; }
+    footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ─── STATUS DO FORMULÁRIO ─── */
+  .form-status { display: none; margin-top: 16px; padding: 14px 18px; font-size: 0.88rem; line-height: 1.55; }
+  .form-status.ok  { display: block; background: rgba(42,157,92,0.08); border: 1px solid rgba(42,157,92,0.25); color: #2a9d5c; }
+  .form-status.err { display: block; background: rgba(232,25,44,0.06); border: 1px solid rgba(232,25,44,0.25); color: #b01020; }
+  .form-status a { color: inherit; font-weight: 700; }
+  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NWKJWZLST0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NWKJWZLST0');
+</script>
+<!-- fim Google Analytics -->
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo-ortoflix.png" alt="OrtoFlix" width="720" height="192">
+  </a>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <a href="index.html" class="nav-back">← Voltar ao site</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <h1>Central do Assinante</h1>
+    <p>Acesse a plataforma, baixe o app e encontre respostas para as principais dúvidas.</p>
+  </div>
+</div>
+
+<main>
+
+  <!-- ACESSAR PLATAFORMA -->
+  <div class="access-card">
+    <h2>Acessar a OrtoFlix</h2>
+    <p>Clique abaixo para entrar na sua conta e acessar todo o conteúdo disponível.</p>
+    <a href="http://purchase.hotmart.com/" class="btn-access" target="_blank">
+      Acessar Plataforma →
+    </a>
+  </div>
+
+  <!-- APP -->
+  <div class="app-section">
+    <div class="app-section-text">
+      <h3>OrtoFlix na palma da sua mão</h3>
+      <p>Baixe o app Hotmart e acesse a OrtoFlix do seu celular, onde e quando quiser.</p>
+    </div>
+    <div class="app-buttons">
+      <a href="https://play.google.com/store/apps/details?id=com.hotmart.sparkle&pcampaignid=web_share" class="app-btn" target="_blank">
+        <span>▶</span> Google Play
+      </a>
+      <a href="https://apps.apple.com/br/app/hotmart/id1066849827" class="app-btn" target="_blank">
+        <span></span> App Store
+      </a>
+    </div>
+  </div>
+
+  <!-- SOLICITAR CERTIFICADO -->
+  <div class="cert-card" id="certificado">
+    <div class="section-label">Certificado</div>
+    <h2>Solicite aqui o <span>seu certificado</span></h2>
+    <p>Informe só o seu nome e o e-mail de cadastro na OrtoFlix. Respondemos por e-mail.</p>
+    <ul class="cert-regras">
+      <li><strong>Plano mensal:</strong> certificado de 60 horas, após 6 meses de assinatura.</li>
+      <li><strong>Plano semestral:</strong> certificado de 60 horas, após 10 dias de assinatura.</li>
+      <li><strong>Plano anual:</strong> certificado de 120 horas, após 10 dias de assinatura.</li>
+      <li><strong>Prova online:</strong> você recebe o link da prova e precisa de 70% de aproveitamento.</li>
+    </ul>
+    <form onsubmit="handleCert(event)">
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" name="nome" placeholder="Como deve aparecer no certificado" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail de cadastro</label>
+          <input type="email" name="email" placeholder="email@exemplo.com" required>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit">Solicitar certificado</button>
+      <div class="form-status" id="certStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <!-- FORMULÁRIO -->
+  <div class="form-section">
+    <div class="section-label">Suporte</div>
+    <h2>Fale conosco</h2>
+    <p>Solicite certificado, tire dúvidas técnicas, sugira novas séries ou envie uma pergunta ao Professor Felipe.</p>
+
+    <form onsubmit="handleSubmit(event)">
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Primeiro Nome</label>
+          <input type="text" name="nome" placeholder="Seu primeiro nome" required>
+        </div>
+        <div class="form-group">
+          <label>Sobrenome</label>
+          <input type="text" name="sobrenome" placeholder="Seu sobrenome" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail de cadastro</label>
+          <input type="email" name="email" placeholder="email@exemplo.com" required>
+        </div>
+        <div class="form-group">
+          <label>Assunto</label>
+          <select name="assunto" required>
+            <option value="" disabled selected>Selecione o assunto</option>
+            <option>Solicitar certificado</option>
+            <option>Dúvida técnica de acesso</option>
+            <option>Pergunta ao Professor Felipe</option>
+            <option>Sugestão de série</option>
+            <option>Cancelamento</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Sua mensagem</label>
+          <textarea name="mensagem" placeholder="Descreva sua dúvida ou solicitação..." required></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit">Enviar mensagem</button>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="section-label">Dúvidas frequentes</div>
+    <h2>Perguntas frequentes</h2>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Esqueci minha senha de acesso. <span class="faq-ico">+</span></button>
+      <div class="faq-a">
+        <ol>
+          <li>Na página de login clique em <strong>Esqueci minha senha</strong></li>
+          <li><strong>Insira o email</strong> que você usou para se cadastrar e clique em <strong>Recuperar minha senha</strong></li>
+          <li>Confira a caixa de entrada do seu email. Caso demore, confira a caixa de <strong>Spam</strong></li>
+          <li>No email recebido, clique em <strong>Definir Nova Senha</strong></li>
+          <li>Crie e confirme a nova senha. <em>A senha deve ter entre 7 e 20 caracteres, com pelo menos uma letra e um número.</em></li>
+          <li>Pronto! Sua senha foi alterada.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Como mudar minha senha? <span class="faq-ico">+</span></button>
+      <div class="faq-a">
+        <ol>
+          <li>Acesse sua conta OrtoFlix</li>
+          <li>No canto superior direito clique na <strong>foto de perfil</strong></li>
+          <li>Selecione <strong>Minha Conta</strong></li>
+          <li>Clique na aba <strong>Segurança e Privacidade</strong></li>
+          <li>Clique em <strong>Trocar Senha</strong></li>
+          <li>Digite sua senha atual e a nova senha duas vezes</li>
+          <li>Clique em <strong>Salvar</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Como cancelar minha assinatura? <span class="faq-ico">+</span></button>
+      <div class="faq-a">
+        <ol>
+          <li>Acesse sua plataforma OrtoFlix com login e senha</li>
+          <li>Selecione <strong>Configurar pagamento</strong></li>
+          <li>Clique em <strong>Deseja cancelar sua assinatura?</strong></li>
+          <li>Confirme clicando em <strong>Sim</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Fiz minha assinatura por PIX. Como gerar novo código para renovar? <span class="faq-ico">+</span></button>
+      <div class="faq-a">
+        <ol>
+          <li>Acesse sua área de assinante</li>
+          <li>Clique no produto em que deseja gerar um novo PIX</li>
+          <li>Clique em <strong>Regularizar pagamentos pendentes</strong></li>
+          <li>Na nova página, localize o campo <strong>Histórico de Recorrências</strong></li>
+          <li>Clique nos 3 pontinhos abaixo de "ações"</li>
+          <li>Clique em <strong>Gerar novo código PIX</strong></li>
+          <li>Você receberá o código por email</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Assinei por PIX ou boleto e quero mudar para cartão. <span class="faq-ico">+</span></button>
+      <div class="faq-a">
+        <ol>
+          <li>Acesse sua área de assinante</li>
+          <li>Clique em <strong>Configurar Pagamento</strong> e depois em <strong>Alterar forma de pagamento</strong></li>
+          <li>Selecione <strong>Cadastrar novo cartão de crédito</strong></li>
+          <li>Preencha os dados e confirme</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Como trocar o cartão de crédito cadastrado? <span class="faq-ico">+</span></button>
+      <div class="faq-a">
+        <ol>
+          <li>Acesse sua plataforma OrtoFlix</li>
+          <li>Selecione <strong>Configurar pagamento</strong></li>
+          <li>Preencha os dados do novo cartão</li>
+          <li>Clique em <strong>Salvar</strong></li>
+        </ol>
+        <p style="margin-top:8px; font-size:0.82rem; color:var(--text-light);">⚠️ Ao realizar esse procedimento, é lançado R$1,00 na sua fatura — valor prontamente reembolsado como confirmação da alteração.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Como solicitar meu certificado? <span class="faq-ico">+</span></button>
+      <div class="faq-a">
+        <p>Como assinante OrtoFlix você pode solicitar dois certificados:</p>
+        <ul style="margin: 12px 0">
+          <li><strong>Aperfeiçoamento em Fisioterapia Ortopédica:</strong> 60 horas no plano mensal (após 6 meses de assinatura) e no semestral (após 10 dias); 120 horas no plano anual (após 10 dias). Você receberá uma prova online e precisa de 70% de aproveitamento.</li>
+          <li style="margin-top:8px"><strong>Testes Funcionais em Fisioterapia Ortopédica e Esportiva — 4 horas:</strong> disponível ao finalizar a série de Testes Funcionais na plataforma. O certificado é emitido automaticamente.</li>
+        </ul>
+        <p>Para solicitar, use o quadro <strong>Solicite aqui o seu certificado</strong>, no alto desta página, informando seu nome completo e e-mail de cadastro.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="logo-ortoflix.png" alt="OrtoFlix" width="720" height="192">
+  </div>
+  <div class="footer-copy">© 2026 OrtoFlix — Prof. Felipe Cerqueira. Todos os direitos reservados.</div>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+
+  // ─── ENVIO DE FORMULÁRIOS (FormSubmit) ───
+  // Código aleatório do FormSubmit (no lugar do e-mail), para o endereço não ficar exposto no formulário.
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/6051683675828fd0fa501a93beb7aad1';
+
+  async function sendForm(fields) {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(fields)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data.success !== true && data.success !== 'true') {
+      throw new Error(data.message || 'Falha no envio');
+    }
+    return data;
+  }
+
+  // Mostra o motivo técnico do erro só com ?debug=1 na URL (e sempre no console do navegador)
+  function detalheTecnico(err) {
+    console.error('[formulário]', err);
+    if (!/[?&]debug=1/.test(window.location.search)) return '';
+    const t = String((err && err.message) || err).replace(/[<>&]/g, '');
+    return '<br><small>Detalhe técnico: ' + t + '</small>';
+  }
+
+  const ERRO_ENVIO = 'Não conseguimos enviar agora. Escreva direto para ' +
+    '<a href="mailto:suporte@ortoflix.com">suporte@ortoflix.com</a> informando seu nome completo e o e-mail de cadastro.';
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    if (form.elements['_honey'].value) return;   // robô: ignora
+    const btn = form.querySelector('.btn-submit');
+    const status = document.getElementById('formStatus');
+    const textoOriginal = 'Enviar mensagem';
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    status.className = 'form-status';
+    status.textContent = '';
+
+    try {
+      const assunto = form.elements['assunto'].value;
+      await sendForm({
+        _subject: 'Central do Assinante — ' + assunto,
+        _template: 'table',
+        _captcha: 'false',
+        'Nome': form.elements['nome'].value + ' ' + form.elements['sobrenome'].value,
+        'email': form.elements['email'].value,
+        'Assunto': assunto,
+        'Mensagem': form.elements['mensagem'].value
+      });
+      status.className = 'form-status ok';
+      status.textContent = '✓ Mensagem enviada! Responderemos no e-mail informado.';
+      form.reset();
+      btn.textContent = 'Mensagem enviada ✓';
+      btn.style.background = '#2a9d5c';
+      if (typeof gtag === 'function') gtag('event', 'submit_form_assinante', {event_category: 'Assinante', event_label: assunto});
+      setTimeout(() => { btn.textContent = textoOriginal; btn.style.background = ''; btn.disabled = false; }, 4000);
+    } catch (err) {
+      status.className = 'form-status err';
+      status.innerHTML = ERRO_ENVIO + detalheTecnico(err);
+      btn.textContent = textoOriginal;
+      btn.disabled = false;
+    }
+  }
+
+  async function handleCert(e) {
+    e.preventDefault();
+    const form = e.target;
+    if (form.elements['_honey'].value) return;   // robô: ignora
+    const btn = form.querySelector('.btn-submit');
+    const status = document.getElementById('certStatus');
+    const textoOriginal = 'Solicitar certificado';
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    status.className = 'form-status';
+    status.textContent = '';
+
+    try {
+      await sendForm({
+        _subject: 'Central do Assinante — Solicitar certificado',
+        _template: 'table',
+        _captcha: 'false',
+        'Nome': form.elements['nome'].value,
+        'email': form.elements['email'].value,
+        'Assunto': 'Solicitar certificado',
+        'Mensagem': 'Solicitação pelo quadro de certificado da página.'
+      });
+      status.className = 'form-status ok';
+      status.textContent = '✓ Pedido enviado! Responderemos no e-mail informado.';
+      form.reset();
+      btn.textContent = 'Pedido enviado ✓';
+      btn.style.background = '#2a9d5c';
+      if (typeof gtag === 'function') gtag('event', 'solicitar_certificado', {event_category: 'Assinante', event_label: 'quadro_certificado'});
+      setTimeout(() => { btn.textContent = textoOriginal; btn.style.background = ''; btn.disabled = false; }, 4000);
+    } catch (err) {
+      status.className = 'form-status err';
+      status.innerHTML = ERRO_ENVIO + detalheTecnico(err);
+      btn.textContent = textoOriginal;
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>

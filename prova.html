@@ -236,7 +236,7 @@ function mostrarResultado(r, revisao) {
   } else if (r.status === 'expirado') {
     el.innerHTML = `<div class="icone">⏳</div><h2>Prazo encerrado</h2>
       <p>O prazo de 30 dias para esta prova terminou em ${fmt(r.expiraEm)}. Para fazer a avaliação, envie uma nova solicitação pelo site.</p>
-      <a class="btn sec" href="ja-sou-assinante.html">Nova solicitação</a>`;
+      <a class="btn sec" href="assinante">Nova solicitação</a>`;
   }
   if (revisao && revisao.length) {
     const box = document.createElement('div');
